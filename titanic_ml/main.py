@@ -8,4 +8,10 @@ test_df = pd.read_csv(BASE_DIR/"test.csv")
 print ("training data:", train_df.shape)
 print ("testing data:", test_df.shape)
 print ("missing values in training data:\n", train_df.isnull().sum())
-print ("3 trail")
+
+features_cols = ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
+target_col = 'Survived'
+
+X = train_df[features_cols].copy()
+y = train_df[target_col].copy()
+X_test = test_df[features_cols].copy()
