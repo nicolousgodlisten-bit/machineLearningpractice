@@ -19,10 +19,9 @@ test_df = pd.read_csv(BASE_DIR/"test.csv")
 #Step: 3
 print ("Training data :", train_df.shape)
 print ("Testing data :", test_df.shape)
-print ("Missing values in training data :", train_df.isnull().sum().sum())
+print ("Missing values in training data :\n", train_df.isnull().sum())
 
 #Step: 4
-
 features = ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
 target = ['Survived']
 
@@ -30,3 +29,19 @@ target = ['Survived']
 X = train_df[features].copy()
 y = train_df[target].copy()
 test_X = test_df[features].copy()
+
+#step: 6
+age_median = X['Age'].median()
+fare_median = X['Fare'].median()
+embarked_mode = X['Embarked'].mode()[0]
+
+#Step 7
+for df in (X, test_X):
+    df['Age'] = df['Age'].fillna(age_median)
+    df['Fare'] = df['Fare'].fillna(fare_median)
+    df['Embarked'] = df['Embarked'].fillna(embarked_mode)
+
+    df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+    df['Embarked'] = df['Embarked'].map({'S': 0, 'C': 1, 'Q': 2})
+    
+
