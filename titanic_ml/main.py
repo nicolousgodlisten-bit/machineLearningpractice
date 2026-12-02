@@ -21,3 +21,12 @@ print ("Training data :", train_df.shape)
 print ("Testing data :", test_df.shape)
 print ("Missing values in training data :", train_df.isnull().sum().sum())
 
+#Step: 4
+
+features = ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
+target = ['Survived']
+
+#Step: 5
+X = train_df[features].copy()
+y = train_df[target].copy()
+test_X = test_df[features].copy()
