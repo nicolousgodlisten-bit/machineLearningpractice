@@ -63,3 +63,7 @@ from sklearn.ensemble import RandomForestClassifier
 model = RandomForestClassifier(n_estimators=100, random_state=42)
     
 model.fit(X_train, y_train)
+
+#Step : 10
+from sklearn.metrics import accuracy_score, classification_report
+
