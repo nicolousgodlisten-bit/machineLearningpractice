@@ -69,3 +69,5 @@ from sklearn.metrics import accuracy_score, classification_report
 
 val_preds = model.predict(X_val)
 val_accuracy = accuracy_score(y_val, val_preds)
+
+print(f"Validation accuracy:{val_accuracy:4f}({val_accuracy* 100:2f})")
