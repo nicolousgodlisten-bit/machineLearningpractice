@@ -67,5 +67,5 @@ model.fit(X_train, y_train)
 #Step : 10
 from sklearn.metrics import accuracy_score, classification_report
 
- #tommorow
-print ("kesho ")
+val_preds = model.predict(X_val)
+val_accuracy = accuracy_score(y_val, val_preds)
