@@ -71,3 +71,4 @@ val_preds = model.predict(X_val)
 val_accuracy = accuracy_score(y_val, val_preds)
 
 print(f"Validation accuracy:{val_accuracy:4f}({val_accuracy* 100:2f})")
+print(classification_report(y_val ,val_preds))
