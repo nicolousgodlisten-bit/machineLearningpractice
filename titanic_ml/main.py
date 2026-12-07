@@ -8,6 +8,8 @@
 #Step 7: filling gaps in the data and also mapping...
 #step 8: data spliting into train and test set...
 #Step 9: model building using random forest classifier...
+#Step 10: model evaluation using accuracy score and classification report...
+#Step 11: model prediction on test data and saving the results in csv file...
 
 #Step: 1
 from pathlib import Path
@@ -47,8 +49,8 @@ for df in (X, test_X):
     df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
     df['Embarked'] = df['Embarked'].map({'S': 0, 'C': 1, 'Q': 2})
 
-    print ('missing vallues after filling up:\n',X.isnull().sum())
-    print ('missing vallues after filling in in test set:\n',test_X.isnull().sum())
+print ('missing vallues after filling up:\n',X.isnull().sum())
+print ('missing vallues after filling in in test set:\n',test_X.isnull().sum())
 
 #step: 8
 from sklearn.model_selection import train_test_split 
@@ -62,7 +64,7 @@ X_train, X_val, y_train, y_val = train_test_split(
 from sklearn.ensemble import RandomForestClassifier
 model = RandomForestClassifier(n_estimators=100, random_state=42)
     
-model.fit(X_train, y_train)
+model.fit(X_train, y_train.values.ravel())
 
 #Step : 10
 from sklearn.metrics import accuracy_score, classification_report
@@ -72,4 +74,12 @@ val_accuracy = accuracy_score(y_val, val_preds)
 
 print(f"Validation accuracy:{val_accuracy:4f}({val_accuracy* 100:2f})")
 print(classification_report(y_val ,val_preds))
-ptint ("kesho narekebisHA HII CODE NA KUIMALIZIA")
+
+#Step: 11
+test_preds = model.predict(test_X)
+submission_df = pd.DataFrame({
+    'PassengerId' : test_df['PassengerId'],
+    'Survived' : test_preds})
+
+Submission_path = BASE_DIR/"submission.csv"
+submission_df.to_csv(Submission_path, index=False)
