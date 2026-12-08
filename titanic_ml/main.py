@@ -83,4 +83,4 @@ submission_df = pd.DataFrame({
 
 Submission_path = BASE_DIR/"submission.csv"
 submission_df.to_csv(Submission_path, index=False)
-print ("kesho")
+print ("kesho nitasoma na kuyrudia code")
